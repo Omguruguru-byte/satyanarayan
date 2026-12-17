@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सत्यनारायण वेबसाइट</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    text-align: center;
+}
+header {
+    background: #17365d;
+    color: white;
+    padding: 30px;
+}
+section {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 600px;
+    border-radius: 12px;
+}
+input, textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+button {
+    background: #17365d;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+#photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 15px;
+    display: none;
+}
+#displayText {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+footer {
+    background: #17365d;
+    color: white;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>सत्यनारायण</h1>
+<p>मेरी व्यक्तिगत वेबसाइट</p>
+</header>
+
+<section>
+<h2>मेरी फोटो</h2>
+
+<input type="file" accept="image/*" id="upload">
+
+<br>
+<img id="photo" alt="मेरी फोटो">
+
+</section>
+
+<section>
+<h2>अपनी जानकारी लिखें</h2>
+
+<input type="text" id="myName"
+placeholder="अपना नाम लिखें">
+
+<textarea id="myInfo" rows="5"
+placeholder="अपने बारे में लिखें"></textarea>
+
+<button onclick="showInfo()">वेबसाइट पर दिखाएँ</button>
+
+</section>
+
+<section>
+<h2>मेरी जानकारी</h2>
+<h3 id="displayName">सत्यनारायण</h3>
+<p id="displayText">यह मेरी व्यक्तिगत वेबसाइट है।</p>
+</section>
+
+<footer>
+<p>© 2026 सत्यनारायण</p>
+</footer>
+
+<script>
+const upload = document.getElementById("upload");
+const photo = document.getElementById("photo");
+
+upload.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            photo.src = e.target.result;
+            photo.style.display = "inline-block";
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
+
+function showInfo() {
+    const name = document.getElementById("myName").value;
+    const info = document.getElementById("myInfo").value;
+
+    document.getElementById("displayName").textContent =
+        name || "सत्यनारायण";
+
+    document.getElementById("displayText").textContent =
+        info || "यह मेरी व्यक्तिगत वेबसाइट है।";
+}
+</script>
+
+</body>
+</html>
